@@ -1,127 +1,534 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <link rel="stylesheet" href="../style/css/bootstrap.min.css"> -->
-    <link rel="stylesheet" href="../style/principal.css">
-    <title>MiiAuuu Petshop</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../style/principal.css">
+  <title>MiiAuuu Petshop</title>
 
 </head>
+
 <body>
 
   <header>
     <div class="page_header">
       <img class="logo_header" src="../img/logo_transp.png" alt="logo da loja Mii Auuu petshop">
-      <div class="user_icon">
-        <a href="cadastrar_Usuário.html"><img src="../img/user_icon.png" alt="Ícone do usuário"></a>
-      </div>
+      <a href="login.html">
+        <div class="login_items">
+          <div class="login_icon">
+            <img src="../img/user_icon.png" alt="Ícone do usuário">
+          </div>
+          <div class="icon_text">
+            <span class="login_text">Fazer login</span>
+          </div>
+        </div>
+      </a>
     </div>
-      <nav class="nav_bar">
-        <a class="redirect" href="#about">Sobre</a> | 
-        <a class="redirect" href="#produtos">Produtos</a> | 
-        <a class="redirect" href="#contato">Contato</a>
-      </nav>
+    <nav class="nav_bar">
+      <div class="dropdown">
+        <button class="btn nav-dropdown" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+          aria-expanded="false" tabindex="0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+            class="bi bi-menu-button-wide" viewBox="0 0 16 16">
+            <path
+              d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v2A1.5 1.5 0 0 1 14.5 5h-13A1.5 1.5 0 0 1 0 3.5zM1.5 1a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5z" />
+            <path
+              d="M2 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m10.823.323-.396-.396A.25.25 0 0 1 12.604 2h.792a.25.25 0 0 1 .177.427l-.396.396a.25.25 0 0 1-.354 0M0 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm1 3v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2zm14-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v2zM2 8.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5" />
+          </svg>
+          Menu
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="banho_e_tosa.html">Página de serviços</a></li>
+          <!-- dropdown aba cachorros -->
+          <li class="dropend">
+            <a href="#" class="dropdown-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Cães</a>
+            <ul class="dropdown-menu">
+              <li><a href="#dogs_carousel" class="dropdown-item link-carrossel" data-slide="0">Roupas</a></li>
+              <li><a href="#dogs_carousel" class="dropdown-item link-carrossel" data-slide="1">Rações</a></li>
+              <li><a href="#dogs_carousel" class="dropdown-item link-carrossel" data-slide="2">Higiene</a></li>
+            </ul>
+          </li>
+          <!-- dropdown aba gatos -->
+          <li class="dropend">
+            <a href="#" class="dropdown-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Gatos</a>
+            <ul class="dropdown-menu">
+              <li><a href="#cats_carousel" class="dropdown-item link-carrossel" data-slide="0">Roupas</a></li>
+              <li><a href="#cats_carousel" class="dropdown-item link-carrossel" data-slide="1">Higiene e acessórios</a>
+              </li>
+              <li><a href="#cats_carousel" class="dropdown-item link-carrossel" data-slide="2">Rações</a></li>
+            </ul>
+          </li>
+          <li class="dropend">
+            <a href="#" class="dropdown-item dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Peixes</a>
+            <ul class="dropdown-menu">
+              <li><a href="#fish_carousel" class="dropdown-item link-carrossel" data-slide="0">Comida</a></li>
+              <li><a href="#fish_carousel" class="dropdown-item link-carrossel" data-slide="1">Aquários</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <a class="btn nav_button" role="button" href="#produtos">Produtos</a>
+    </nav>
   </header>
 
   <main>
-    
-        <div id="servicos" class="services_box">
-          <div class="img_ad_box">
-            <a href="banho_e_tosa.html"><img src="../img/imagem-banho2.png" class="img_ad" alt="Cachorros tomando banho"></a>
+    <!-- CARROSEL DESTAQUES -->
+    <div id="carrosselDestaques" class="carousel slide mb-4" data-bs-ride="carousel">
+
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="2"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <a href="banho_e_tosa.html">
+            <img src="../img/imagem-banho2.png" class="d-block w-100" alt="Serviço de banho e tosa">
+          </a>
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+            <h5>Serviço de Banho e Tosa</h5>
+            <p>Agende já um horário para o seu pet!</p>
           </div>
-            <a href="banho_e_tosa.html" class="ad_title">Serviço de banho e tosa</a>
-            <p>O cuidado com o seu pet é nossa prioridade.Nossos funcionários realizam um banho completo no seu pet e tosagem mínima<br>
-              apenas nas regiões necessárias para manter a higiene do animal. Poderá pedir a tosagem completa se for de sua prefêrencia. Veja a descrição completa do serviço: <a href="banho_e_tosa.html">Aqui!</a></p>
         </div>
+
+        <div class="carousel-item">
+          <a href="#cachorro">
+            <img src="../img/foto-roupaBanana2.jpg" class="d-block w-100" alt="Roupas de inverno">
+          </a>
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+            <h5>Coleção de Inverno</h5>
+            <p>Roupas quentinhas para cães de pequeno porte.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <a href="#cachorro">
+            <img src="../img/racao-golden15kg.jpg" class="d-block w-100" alt="Rações em promoção">
+          </a>
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+            <h5>As melhores rações</h5>
+            <p>Qualidade e nutrição para cães e gatos.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+      </button>
+    </div>
 
     <section id="about" class="sobre_nos">
       <p class="title">Quem Somos</p>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga animi possimus reiciendis rem in ipsam, molestiae assumenda, sequi mollitia, vitae dignissimos aut. Dolorum vero tenetur non a est necessitatibus quasi! <br>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique beatae quia omnis eos ullam, maiores ea officiis culpa pariatur maxime ipsam aliquid velit dolorum nihil voluptatem sunt neque dolor autem. <br>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde laudantium harum, obcaecati eveniet voluptas possimus aliquam labore tenetur iusto consectetur qui ullam debitis sint maiores, necessitatibus et asperiores ipsa magni? <br>
-        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Error aliquam autem necessitatibus impedit! Molestiae explicabo, labore fugiat consectetur, commodi aliquid autem amet doloribus dolor non mollitia quod aperiam quas distinctio.</p>
+      <p class="about_intro">Bem-vindo à MiiAuuu Petshop, o novo espaço feito com carinho para cuidar do seu melhor
+        amigo! Oferecemos serviços completos
+        de <a href="banho_e_tosa.html" class="about_redirect">banho e tosa</a> com toda a segurança e conforto que o seu
+        pet merece, além de uma seleção especial de rações, brinquedos e
+        acessórios para o dia a dia. Chegamos ao mercado com a missão de transformar o cuidado animal em uma experiência
+        leve, acolhedora
+        e cheia de amor.</p>
     </section>
 
     <section id="produtos">
-      <h2 class="product_title">Você vai gostar!</h2>
-        <div class="catalogo_produtos">
+      <h2 class="title">Produtos para você!! </h2>
+      <div class="catalogo_produtos">
 
-          <div class="class_product_row">
-              <p id="roupas" class="title">Acessórios</p>
+        <!-- CATALÓGO SEÇÃO CACHORROS -->
+        <div class="aba_produtos">
+          <p id="cachorro" class="title_product">Cachorros</p>
 
-              <div class="product_box">
-                  <div class="product_img_box">
-                    <img src="../img/foto-roupaBanana2.jpg" class="img_produtos" alt="Cão pequeno com roupa azul decorada com bananas">
+          <div id="dogs_carousel" class="carousel slide carousel_product" data-bs-touch="true">
+            <div class="carousel-inner">
+
+              <div class="carousel-item active">
+                <div class="class_product_row">
+
+                  <!-- roupas de cachorro -->
+                  <p id="roupas_cachorro" class="products_type_title">Roupas</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/foto-roupaBanana2.jpg" class="img_produtos"
+                        alt="Imagem de um Cão pequeno com roupa azul decorada com bananas">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Roupa azul bananas cães filhotes / pequeno porte">Roupa azul bananas cães filhotes/pequeno
+                      porte</a>
+                    <small class="product_desc"> Blusa quente para inverno, apenas raças pequenas ou filhotes.</small>
+                    <p>R$79,90</p>
                   </div>
-                  <a href="pagina_produto.html" class="product_name">Roupa azul bananas cães filhotes/pequeno porte</a>
-                  <small> Blusa quente para inverno, apenas raças pequenas ou filhotes.</small>
-                  <p>R$79,90</p>
-              </div>
 
-              <div class="product_box">
-                  <div class="product_img_box">
-                    <img src="../img/arranhador-casinha.jpg" class="img_produtos" alt="">
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/roupa_rena_cachorro.jpg" class="img_produtos"
+                        alt="Imagem de cachorro pequeno com roupa marrom e chifres de rena">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Roupa de rena para cachorros pequeno porte">
+                      Roupa de rena para cachorros pequeno porte</a>
+                    <small class="product_desc">Roupa decorativa para cachorros filhotes ou de pequeno porte, tema de
+                      rena e com
+                      capuz</small>
+                    <p>R$89,90</p>
                   </div>
-                  <a href="pagina_produto.html" class="product_name">Arranhador de gatos com toca.</a>
-                  <small>torre vertical com uma toca e um andar, para um gato.</small>
-                  <p>R$179,99</p>
-              </div>
-          </div>
 
-          <div class="class_product_row">
-              <p class="title">Rações</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/vestido_rosa_cachorro.jpg" class="img_produtos"
+                        alt="Imagem de cachorro pequeno com vestido rosa">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name" title="Vestido rosa roupa para cães fêmea">
+                      Vestido rosa roupa para cães fêmea</a>
+                    <small class="product_desc">Roupa rosa quente vestido para cachorros pequeno porte</small>
+                    <p>R$59,90</p>
+                  </div>
 
-              <div class="product_box">
-                <div class="product_img_box">
-                  <img src="../img/racao-pedigree.jpg" class="img_produtos" alt="">
                 </div>
-                <a href="pagina_produto.html" class="product_name">Ração pedigree 900g Carne, Frango e cereais, cão adulto</a>
-                <small>Ração para cães adultos sabor carne, frango e cereais, sem corantes artificiais.</small>
-                <p>R$19,90</p>
               </div>
 
-              <div class="product_box">
-                <div class="product_img_box">
-                <img src="../img/racao-golden15kg.jpg" class="img_produtos" alt="">
-              </div>
-                <a href="pagina_produto.html" class="product_name">Ração golden 15Kg carne e arroz</a>
-                <small> Ração para cães de pequeno porte adultos sabor carne e arroz, sem corantes artificiais.
-                <p>R$111,90</p>
-              </div>
-          </div>
+              <div class="carousel-item">
+                <div class="class_product_row">
 
-          <div class="class_product_row">
-            <h3 class="title">Produtos Higiênicos</h3>
+                  <!-- racoes de cachorro -->
+                  <p id="racoes_cachorro" class="products_type_title">Rações</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/racao-golden15kg.jpg" class="img_produtos"
+                        alt="Imagem de ração para cachorros marca golden 15 quilogramas">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Ração golden 15Kg sem corante sabor carne e arroz">
+                      Ração golden 15Kg para cães sabor carne e arroz</a>
+                    <small class="product_desc">Ração para cachorros, golden 15 Kg carne e arroz</small>
+                    <p>R$79,90</p>
+                  </div>
 
-            <div class="product_box">
-              <div class="product_img_box">
-                <img src="../img/areia-woodtech.jpg" class="img_produtos" alt="">
-              </div>
-              <a href="pagina_produto.html" class="product_name">Areia Higiênica para gatos Woodtech 15KG</a>
-              <small>Granulado Higiênico para gatos, biodegradável 100% natural</small>
-              <p>R$38,90</p>
-            </div>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/racao-pedigree.jpg" class="img_produtos"
+                        alt="Imagem de ração marca pedigree para cães adultos sem corantes artificiais">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name">Ração pedigree 900g para cães adultos</a>
+                    <small class="product_desc">Ração pedigree cães adultos, apenas corantes naturais 900 gramas</small>
+                    <p>R$47,90</p>
+                  </div>
 
-            <div class="product_box">
-              <div class="product_img_box">
-                  <img src="../img/banho-a-seco.jpg" class="img_produtos" alt="Produto de banho a seco pratipet 47 e 90">
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/racao_premier_caes_15kg.jpg" class="img_produtos"
+                        alt="Imagem de ração marca premier para cães adultos 15 quilogramas sabor cordeiro">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name">Ração Premier para cães adultos 15Kg sabor
+                      cordeiro</a>
+                    <small class="product_desc">Ração premier cães adultos, sabor cordeiro idade recomendada 1 ano a 5/6
+                      anos,
+                      15Kg</small>
+                    <p>R$47,90</p>
+                  </div>
+
                 </div>
-              <a href="pagina_produto.html" class="product_name">Banho a seco cães e gato Pratipet</a>
-              <small>Conjunto de banho a seco para gatos e cães, filhotes ou adultos</small>
-              <p>R$47,90</p>
+              </div>
+
+              <div class="carousel-item">
+                <div class="class_product_row">
+
+                  <!-- produtos para higiene cachorro -->
+                  <p id="higiene_cachorro" class="products_type_title">Higiene</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/tapete-higienico-meau.jpg" class="img_produtos"
+                        alt="Imagem de tapete higiênico meau com carvão ativado para cachorros">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Tapete higiênico meau com carvão ativado para cachorros 30un">
+                      Tapete higiênico meau com carvão ativado para cachorros</a>
+                    <small class="product_desc">Tapete higiênico meau com carvão ativado para cachorros 30
+                      unidades</small>
+                    <p>R$104,90</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/shampooNeutro_papum_500ml.jpg" class="img_produtos"
+                        alt="Imagem de shampoo marca papum 500 mililitros">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name">Shampoo neutro Papum 500ml Cães e gatos</a>
+                    <small class="product_desc">Shampoo neutro 500ml floral sem corantes, com aloe vera</small>
+                    <p>R$19,90</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/escova_chalesco_duplaFace.jpg" class="img_produtos"
+                        alt="Imagem de escova de duas faces para cachorro">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name">Escova chalesco Dupla face pequena</a>
+                    <small class="product_desc">Escova dupla face para cachorros</small>
+                    <p>R$16,90</p>
+                  </div>
+
+                </div>
+              </div>
             </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#dogs_carousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon bg-dark rounded" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#dogs_carousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
           </div>
-          
         </div>
-      </section>
+
+        <!-- CATALÓGO SEÇÃO GATOS -->
+        <div class="aba_produtos">
+          <p id="gatos" class="title_product">Gatos</p>
+
+          <div id="cats_carousel" class="carousel slide carousel_product">
+            <div class="carousel-inner">
+
+              <div class="carousel-item active">
+                <div class="class_product_row">
+                  <!-- Roupas de Gato -->
+                  <p id="roupas_gato" class="products_type_title">Roupas</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/gatinhos-com-roupa.jpg" class="img_produtos"
+                        alt="Imagem de um gato usando roupa vermelha e branca com capuz">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Roupa vermelha e branca gatos com touca">Roupa vermelha e branca gatos com touca</a>
+                    <small class="product_desc"> Blusa quente para inverno, apenas raças pequenas ou filhotes.</small>
+                    <p>R$79,90</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/roupa_cirurgica_gato.jpg" class="img_produtos"
+                        alt="Imagem de roupa cirurgica verde para gato adulto marca pet med">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Roupa cirúrgica verde Para gato adulto pet med">
+                      Roupa cirúrgica verde Para gato adulto pet med</a>
+                    <small class="product_desc">Roupa cirúrgica, pós-cirurgia, pós-castração para gato adulto, cor
+                      verde.</small>
+                    <p>R$98,90</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <div class="class_product_row">
+                  <!-- Higiene gato -->
+                  <p id="higieneAcessorios_gato" class="products_type_title">Higiene e Acessórios</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/areia-woodtech.jpg" class="img_produtos"
+                        alt="Imagem de pacote de areia higiênica marca wood tech 15 quilos">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name" title="Areia higiênica WoodTech para gatos">
+                      Areia higiênica WoodTech 15Kg</a>
+                    <small class="product_desc"> Areia higiênica 100% orgânica alta qualidade para gatos, roedores e
+                      cães pequenos.</small>
+                    <p>R$110,89</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/arranhador-casinha.jpg" class="img_produtos"
+                        alt="Imagem de arranhador com uma toca">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name">Arranhador de gatos com toca</a>
+                    <small class="product_desc">torre vertical com uma toca e um andar, para um gato.</small>
+                    <p>R$179,99</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <div class="class_product_row">
+
+                  <!-- racoes gato -->
+                  <p id="racoes_gato" class="products_type_title">Rações</p>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/racao_gatoFilhote_whiskas_10kg.jpg" class="img_produtos"
+                        alt="Imagem de ração marca whiskas para gato filhote 10 quilogramas">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name" title="Ração Whiskas para gato filhote 10,1Kg">
+                      Ração Whiskas para gato filhote 10,1Kg</a>
+                    <small class="product_desc">Ração para gatos filhotes sabor carne e leite, tamanho adequado para
+                      consumo de filhotes</small>
+                    <p>R$174,90</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/racao-golden-gatos-castrados-frango-1kg.jpg" class="img_produtos"
+                        alt="Imagem de ração marca golden para gatos castrados sabor frango de 1 quilograma">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Ração golden para gatos castrados frango 1Kg">
+                      Ração golden para gatos castrados frango 1Kg</a>
+                    <small class="product_desc">Ração golden para gatos adultos, recomendado para gatos já castrados,
+                      sabor frango 1Kg</small>
+                    <p>R$37,90</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/Racao_GranPlus_Gatos_Senior.jpg" class="img_produtos"
+                        alt="Imagem de ração marca granplus para gato sênior 3 quilogramas">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Ração GranPlus Frango e Arroz gato Sênior castrado 3kg">
+                      Ração GranPlus Frango e Arroz gato Sênior castrado 3kg</a>
+                    <small class="product_desc">Ração para gatos Sênior/Idosos, sabor frango e arroz 3Kg recomendado
+                      para castrados</small>
+                    <p>R$67,90</p>
+                  </div>
+
+                </div>
+              </div>
+
+            </div> <!-- fechamento carousel gato inner -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#cats_carousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon bg-dark rounded" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#cats_carousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CATALOGO SEÇÃO PEIXES -->
+        <div class="aba_produtos">
+          <p id="peixes" class="title_product">Peixes</p>
+
+          <div id="fish_carousel" class="carousel slide carousel_product">
+            <div class="carousel-inner">
+
+              <div class="carousel-item active">
+                <div class="class_product_row">
+                  <!-- comida de peixe -->
+                  <p class="products_type_title">Comidas</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/alcon_bottom_fish_50g_fundo_Invertebrados.jpg" class="img_produtos" alt="Comida de peixe de fundo e invertebrados 50 gramas marca alcon">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name"
+                      title="Comida de peixe de fundo/invertebrados 50g alcon">Comida de peixe de fundo/invertebrados 50g alcon</a>
+                    <small class="product_desc"> Comida recomendada para peixe de fundo e invertebrados, 50g alcon.</small>
+                    <p>R$79,90</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/comida_betta_prodac_40g.jpg" class="img_produtos"
+                        alt="comida de peixe marca prodac para peixes beta 40 gramas">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name">Comida peixes Betta Prodac 40g</a>
+                    <small class="product_desc">Comida para os comuns peixes betta, 40 gramas marca prodac</small>
+                    <p>R$179,99</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="carousel-item">
+                <div class="class_product_row">
+                  <!-- Aquários -->
+                  <p class="products_type_title">Aquários</p>
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/aquario_retangular.jpg" class="img_produtos"
+                        alt="Imagem de aquário retangular marca lester opções de 3 litros até 72 litros">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name" title="Aquário retangular comum Lester 3L-72L">
+                      Aquário retangular comum Lester 3L-72L</a>
+                    <small class="product_desc"> Aquário lester 3L até 72L, retangular</small>
+                    <p>R$199,90 </p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/aquario_20L_retangular.jpg" class="img_produtos"
+                        alt="Aquário 20 litros marca Aqua terrário com led extra.">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name" title="Aquário 20 litros retangular Aquaterrario com LED e SUMP">
+                      Aquário 20 litros retangular Aquaterrario com LED e SUMP</a>
+                    <small class="product_desc">Aquário médio, retangular de 20L equipado com SUMP com LED extra, marca Aquaterrario</small>
+                    <p>R$379,90</p>
+                  </div>
+
+                  <div class="product_box">
+                    <div class="product_img_box">
+                      <img src="../img/aquario_boyu_ms-340_31L_curvo.jpg" class="img_produtos"
+                        alt="Aquário 31 Litros marca Boyu modelo MS três quatro zero, com led e filtro">
+                    </div>
+                    <a href="pagina_produto.html" class="product_name" title="Aquário Boyu MS-340 31 Litros">
+                      Aquário Boyu MS-340 31 Litros</a>
+                    <small class="product_desc">Aquário grande Boyu MS-340 com led e filtro, 45x23x23</small>
+                    <p>R$739,90</p>
+                  </div>
+
+                </div>
+              </div>
+            </div> <!-- fechamento de Carrossel peixe inner -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#fish_carousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon bg-dark rounded" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#fish_carousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+
+        </div> <!-- Fechamento aba produtos de peixe -->
+      </div> <!-- Fechamento catalogo produtos -->
+    </section>
   </main>
-  
+
   <footer id="contato">
-    <p> 2026 HelamãPetshop&copy;, Todos os direitos reservados.</p>
-    <p>Contatos: 51 91234-1234<br><a href="mailto:HelamaPetshop@gmail.com?subject=Escreva aqui o pedido do atendimento.">HelamaPetshop@gmail.com</a></p>
+    <p> 2026 MiiAuuuPetshop&copy;, Todos os direitos reservados.</p>
+    <p>Contatos: 51 91234-1234<br><a
+        href="mailto:MiiAuuuPetshop@gmail.com?subject=Escreva aqui o pedido do atendimento.">HelamaPetshop@gmail.com</a>
+    </p>
   </footer>
 
+  <script src="../style/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.querySelectorAll('.link-carrossel').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const alvoId = this.getAttribute('href');
+        const slideIndex = parseInt(this.getAttribute('data-slide'));
+        const carouselElement = document.querySelector(alvoId);
+
+        if (carouselElement) {
+          const carousel = bootstrap.Carousel.getOrCreateInstance(carouselElement);
+          carousel.to(slideIndex);
+
+          carouselElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+  </script>
 </body>
 
 </html>
