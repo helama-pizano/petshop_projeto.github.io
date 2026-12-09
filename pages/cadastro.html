@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../style/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../style/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../style/cadastro.css">
     <title>Cadastre-se! | MiiAuuu petshop</title>
 </head>
@@ -18,47 +18,108 @@
   </header>
 
   <main>
-    <form action="login.html">
-        <h1>Cadastre-se!</h1>
-        <fieldset class="login_fields">
-            <div class="data_field">
-                <label for="name">Nome:</label>
-                <input type="text" name="name" id="name" placeholder="Insira seu nome completo" required>
+    <form action="index.html">
+        <div class="container-fluid">
+            <div class="row text-center">
+                <h1 class="title">Cadastre-se!</h1>
             </div>
-            <div class="data_field">
-                <label for="cpf">CPF:</label>
-                <input type="number" name="cpf" id="cpf" placeholder="000.111.222-33">
-            </div>
-            <div class="text_field">
-                <label for="email">Email:</label>
-                <input type="email" name="email" id="email" placeholder="SeuEmail@dominio.com" required>
-            </div>
-            <label for="genero">Gênero:</label>
-            <fieldset class="radio_gen" id="genero">
-                <div class="radio_gen_item">
-                    <input type="radio" name="genero" value="Masculino" id="mas">
-                    <label for="mas"> Masculino</label>
+            <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <fieldset class="fields_box h-100">
+                        <h2 class="fieldset_title">Cadastro do dono</h2>
+                        <div class="data_field">
+                            <label for="name">Nome:</label>
+                            <input class="typing_field" type="text" name="name" id="name" placeholder="Insira seu nome completo" required>
+                        </div>
+                        <div class="data_field">
+                            <label for="cpf">CPF:</label>
+                            <input class="typing_field" type="text" name="cpf" id="cpf" placeholder="000.111.222-33" maxlength="14" inputmode="numeric" required>
+                        </div>
+                        <div class="data_field">
+                            <label for="email">Email:</label>
+                            <input class="typing_field" type="email" name="email" id="email" placeholder="SeuEmail@dominio.com" required>
+                        </div>
+                        <fieldset class="radio_gen" id="genero">
+                            <legend>Gênero</legend>
+                            <div class="radio_gen_item">
+                                <input type="radio" name="genero" value="Masculino" id="mas">
+                                <label for="mas"> Masculino</label>
+                            </div>
+        
+                            <div class="radio_gen_item">
+                                <input type="radio" name="genero" value="Feminino" id="fem">
+                                <label for="fem">Feminino</label>
+                            </div>
+        
+                            <div class="radio_gen_item">
+                                <input type="radio" name="genero" value="none" id="none" checked>
+                                <label for="none">Prefiro não informar</label>
+                            </div>
+                        </fieldset>
+                        <div class="data_field">
+                            <label for="dataNasc">Data de nascimento:</label>
+                            <input class="age_field" type="date" id="dataNasc" name="dataNascimento">
+                        </div>
+                    </fieldset>
                 </div>
+                
+                <div class="col-12 col-lg-6">
+                    <fieldset class="fields_box h-100">
+                        <h2 class="fieldset_title">Cadastro do pet</h2>
+                        <div class="data_field">
+                            <label for="petNome">Nome do pet:</label>
+                            <input class="typing_field" type="text" id="petNome" name="petNome" placeholder="Insira o nome do pet">
+                        </div>
+                        <div class="data_field">
+                            <label for="raca">Raça do pet:</label>
+                            <input class="typing_field" type="number" id="raca" name="raca" placeholder="Insira a raça do pet">
+                        </div>
+                        <div class="data_field">
+                                <label for="nascPet">Data de nascimento:</label>
+                                <input class="typing_field" type="date" id="nascPet" name="nascPet">
 
-                <div class="radio_gen_item">
-                    <input type="radio" name="genero" value="Feminino" id="fem">
-                    <label for="fem">Feminino</label>
+                                <input type="checkbox" name="descCheckbox" id="desconhecido" class="des_checkbox">
+                                <label for="desconhecido">Desconhecido</label>
+                        </div>
+                        <div class="data_field data_field_desativado" id="idade">
+                            <label for="idadeAprox">Idade aproximada:</label>
+                            <input class="typing_field" type="text" id="IdadeAprox">
+                        </div>
+                    </fieldset>
                 </div>
-
-                <div class="radio_gen_item">
-                    <input type="radio" name="genero" value="none" id="none" checked>
-                    <label for="none">Prefiro não informar</label>
-                </div>
-            </fieldset>
-            <div class="data_field">
-                <label for="dataNasc">Data de nascimento:</label>
-                <input type="date" id="dataNasc" name="dataNascimento">
             </div>
-        </fieldset>
-
-        <input type="submit" value="Enviar">
+            <div class="row">
+                <div class="submit_box">
+                    <button class="btn cadastro_btn" type="submit">Cadastrar!</button>
+                </div>
+            </div>
+        </div>
     </form>
   </main>
-    
+
+<script>
+  function formatarCpf(evento) {
+    let valor = evento.target.value.replace(/\D/g, '');
+    valor = valor.slice(0, 11);
+
+    valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
+    valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
+    valor = valor.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+
+    evento.target.value = valor;
+}
+
+function alternarIdadePet(evento) {
+    const campoExtra = document.getElementById('idade');
+    campoExtra.classList.toggle('data_field_desativado', !evento.target.checked);
+}
+
+const inputCpf = document.getElementById('cpf');
+const checkboxDesconhecido = document.getElementById('desconhecido');
+
+inputCpf.addEventListener('input', formatarCpf);
+checkboxDesconhecido.addEventListener('change', alternarIdadePet);
+</script>
+
 </body>
 </html>
