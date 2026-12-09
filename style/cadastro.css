@@ -14,6 +14,7 @@
 }
 
 header{
+    width: 100%;
     background-color: var(--cor-principal);
     color: var(--cor-fundo);
     height: 120px;
@@ -22,9 +23,10 @@ header{
 }
 
 main{
-    margin: 30%;
     margin-top: 0;
     margin-bottom: 0;
+    display: flex;
+    justify-content: center;
     color: var(--cor-texto);
 }
 
@@ -34,23 +36,57 @@ body {
 }
 
 form{
+    max-width: 1200px;
+    display: flex;
+    flex-direction: row;
     width: 100%;
-    padding: 3% 0 3% 0;
-    margin-top: 5%;
-    background-color: var(--cor-terciaria);
-    border-radius: 30px;
-    text-align: center;
+    margin-top: 3%;
 }
 
-h1 {
+label{
+    font-size: 12pt;
+    max-width: 100%;
+    font-weight: 600;
+    float: left;
+    white-space: nowrap;
+}
+
+
+legend{
+    margin-left: 4%;
+    font-weight: 600;
+}
+
+input{
+    padding: 0 4pt 0 4pt;
+    background-color: var(--cor-fundo);
+    border: 2px var(--cor-texto) solid;
+}
+
+form input:focus{
+    border: 3px  solid var(--cor-texto);
+    box-shadow: none;
+    outline: none;
+}
+
+input#mas,
+input#fem,
+input#none{
+    margin-right: 5px;
+}
+
+input#desconhecido{
+    margin-right: 3%;
+}
+.title {
     font-weight: bolder;
     color: var(--cor-texto);
 }
 
-label{
+.fieldset_title{
+    margin-left: 5%;
     font-weight: 600;
 }
-
 
 .page_header{
     display: flex;
@@ -71,25 +107,82 @@ label{
     align-content: center;
 }
 
-.login_fields{
+.fields_box{
+    background-color: var(--cor-terciaria);
+    border-radius: 30px;
     display: flex;
     flex-direction: column;
-    margin: 0 25% 0 25%;
+    padding: 3%;
 }
 
 .data_field{
-    margin: 10px 0 10px 0;
+    margin: 2% 4% 2% 4%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
 
+.data_field_desativado{
+    display: none;
+}
+
+.age_field{
+    width: 100%;
+    margin-left: 2%;
+    border-radius: 10px;
+    font-weight: normal;
+    font-size: large;
+}
+
+.des_checkbox{
+    width: auto;
+    margin-left: 10px;
+}
+.data_field_d{
+    display: none;
+    margin: 0;
+}
+
+.typing_field{
+    width: 100%;
+    margin-left: 3%;
+    border-radius: 8px;
+    color: var(--cor-texto);
+    font-weight: 100;
+}
+
+.typing_field::placeholder{
+    color: var(--cor-texto);
+    opacity: 40%;
+}
+
+
 .radio_gen{
+    width: 100%;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
 }
 
 .radio_gen_item{
-    margin-left: 2%;
+    margin-left: 4%;
     display: flex;
     align-content: center;
+}
+
+.submit_box{
+    display: flex;
+    justify-content: center;
+    margin-top: 3%;
+}
+
+.cadastro_btn{
+    color: var(--cor-fundo);
+    background-color: var(--cor-principal);
+    max-width: 150px;
+}
+
+.cadastro_btn:hover{
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
 }
